@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The portfolio of fictional developer Rowan Vale.">
+  <title>Rowan Vale — Product-minded developer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --text: #152039;
+      --muted: #68728a;
+      --line: #e5e9f2;
+      --accent: #7158e8;
+      --accent-soft: #ece9ff;
+      --accent-contrast: #ffffff;
+      --shadow: 0 18px 50px rgba(35, 45, 86, 0.09);
+      --shadow-hover: 0 24px 60px rgba(72, 57, 152, 0.18);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101321;
+      --surface: rgba(28, 33, 52, 0.82);
+      --surface-solid: #1c2134;
+      --text: #f2f4ff;
+      --muted: #a5acc1;
+      --line: #30374e;
+      --accent: #9b87ff;
+      --accent-soft: #29264b;
+      --accent-contrast: #171328;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+      --shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.34);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #101321;
+        --surface: rgba(28, 33, 52, 0.82);
+        --surface-solid: #1c2134;
+        --text: #f2f4ff;
+        --muted: #a5acc1;
+        --line: #30374e;
+        --accent: #9b87ff;
+        --accent-soft: #29264b;
+        --accent-contrast: #171328;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+        --shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.34);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(circle at 86% 3%, rgba(113, 88, 232, 0.13), transparent 24rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .shell {
+      width: min(1060px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0 22px;
+    }
+
+    .brand {
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 760;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav a:hover, .nav a:focus-visible { color: var(--accent); }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-toggle:hover { border-color: var(--accent); transform: rotate(10deg); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 48px;
+      padding: 92px 0 82px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+      content: "";
+    }
+
+    h1 {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      font-weight: 790;
+      letter-spacing: -0.075em;
+      line-height: 0.98;
+    }
+
+    h1 .highlight {
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .intro {
+      max-width: 510px;
+      margin: 25px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 132px;
+      height: 132px;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      font-size: 62px;
+      transform: rotate(5deg);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      padding-bottom: 84px;
+    }
+
+    .project-card {
+      position: relative;
+      min-height: 250px;
+      padding: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .project-card::after {
+      position: absolute;
+      right: -42px;
+      bottom: -56px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      content: "";
+      opacity: 0.65;
+    }
+
+    .project-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-7px);
+    }
+
+    .project-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      margin-bottom: 50px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 20px;
+    }
+
+    .project-card h3 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 8px;
+      font-size: 20px;
+      letter-spacing: -0.035em;
+    }
+
+    .project-card p {
+      position: relative;
+      z-index: 1;
+      max-width: 390px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 650px) {
+      .shell { width: min(100% - 32px, 540px); }
+      .topbar { padding-top: 20px; }
+      .nav { gap: 14px; }
+      .nav a { display: none; }
+      .hero {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 34px;
+        padding: 70px 0 64px;
+      }
+      .avatar { width: 88px; height: 88px; border-radius: 24px; font-size: 42px; }
+      .project-grid { grid-template-columns: 1fr; padding-bottom: 56px; }
+      .project-card { min-height: 230px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Rowan Vale home">rowan<span>.</span>vale</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#work">Selected work</a>
+        <a href="mailto:hello@rowanvale.dev">Say hello</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">☾</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="intro-title">
+        <div>
+          <p class="eyebrow">Independent developer</p>
+          <h1 id="intro-title">Building calm, useful things for the <span class="highlight">web.</span></h1>
+          <p class="intro">I’m Rowan Vale, a product-minded developer who turns complex ideas into clear, thoughtful digital experiences.</p>
+        </div>
+        <div class="avatar" role="img" aria-label="Waving developer emoji">👋</div>
+      </section>
+
+      <section id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <h2 id="work-title">Selected work</h2>
+          <span>04 projects</span>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">✦</div>
+            <h3>Northstar Notes</h3>
+            <p>A focused workspace for teams to turn scattered research into shared direction.</p>
+          </article>
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">◒</div>
+            <h3>Kindred Finance</h3>
+            <p>A friendlier way for independent creators to understand and plan their cash flow.</p>
+          </article>
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">⌁</div>
+            <h3>Signal Garden</h3>
+            <p>An open-source dashboard that makes live community health easy to see at a glance.</p>
+          </article>
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">↗</div>
+            <h3>Relay Studio</h3>
+            <p>A lightweight publishing toolkit for thoughtful teams shipping on a steady cadence.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector(".theme-toggle");
+    const savedTheme = localStorage.getItem("rowan-theme");
+
+    if (savedTheme) root.dataset.theme = savedTheme;
+
+    function updateToggle() {
+      const isDark = root.dataset.theme === "dark" ||
+        (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      toggle.textContent = isDark ? "☀" : "☾";
+      toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+
+    toggle.addEventListener("click", () => {
+      const isDark = root.dataset.theme === "dark" ||
+        (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.dataset.theme = isDark ? "light" : "dark";
+      localStorage.setItem("rowan-theme", root.dataset.theme);
+      updateToggle();
+    });
+
+    updateToggle();
+  </script>
+</body>
+</html>
